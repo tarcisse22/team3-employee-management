@@ -1,12 +1,12 @@
-import db.DatabaseConnection;
-import java.sql.Connection;
+import dao.EmployeeDAO;
+import dao.EmployeeDAOImpl;
 
 public class Main {
-    public static void main(String[] args) {
-        try (Connection conn = DatabaseConnection.getConnection()) {
-            System.out.println("Connected to: " + conn.getCatalog());
-        } catch (Exception e) {
-            System.out.println("Connection failed: " + e.getMessage());
-        }
+    public static void main(String[] args) throws Exception {
+        EmployeeDAO dao = new EmployeeDAOImpl();
+        int id = Integer.parseInt(args[0]);
+        System.out.println(dao.findById(id)
+                .map(e -> e + " | " + e.getJobTitle() + " | " + e.getDivision())
+                .orElse("No employee with empID " + id));
     }
 }
