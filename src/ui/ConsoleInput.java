@@ -3,12 +3,15 @@ package ui;
 import java.io.Console;
 import java.util.Scanner;
 
-/** One shared place to read keyboard input, so every screen behaves the same. */
+/**
+ * One shared place to read keyboard input, so every screen behaves the same.
+ */
 public final class ConsoleInput {
 
     private static final Scanner SCANNER = new Scanner(System.in);
 
-    private ConsoleInput() { }
+    private ConsoleInput() {
+    }
 
     public static String readLine(String prompt) {
         System.out.print(prompt);
@@ -22,7 +25,7 @@ public final class ConsoleInput {
             char[] pw = console.readPassword(prompt);
             return pw == null ? new char[0] : pw;
         }
-        return readLine(prompt).toCharArray();   // IDE consoles: typing will be visible
+        return readLine(prompt).toCharArray(); // IDE consoles: typing will be visible
     }
 
     public static int readInt(String prompt) {
@@ -31,9 +34,15 @@ public final class ConsoleInput {
             try {
                 return Integer.parseInt(s);
             } catch (NumberFormatException e) {
-                if (!SCANNER.hasNextLine() && s.isEmpty()) return -1;
+                if (!SCANNER.hasNextLine() && s.isEmpty())
+                    return -1;
                 System.out.println("Please enter a number.");
             }
         }
+    }
+
+    public static String readSearchInput(String prompt) {
+
+        return readLine(prompt);
     }
 }

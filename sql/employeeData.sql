@@ -253,9 +253,9 @@ CREATE TABLE `payroll` (
   `retire_401k` decimal(7,2) DEFAULT NULL,
   `health_care` decimal(7,2) DEFAULT NULL,
   `empID` int DEFAULT NULL,
-  PRIMARY KEY (`payID`),
-  KEY `fk_payroll_employee` (`empID`),
-  CONSTRAINT `fk_payroll_employee` FOREIGN KEY (`empID`) REFERENCES `employees` (`empID`)
+  PRIMARY KEY (`payID`)
+  -- KEY `fk_payroll_employee` (`empID`),
+  -- CONSTRAINT `fk_payroll_employee` FOREIGN KEY (`empID`) REFERENCES `employees` (`empID`)
 ) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
