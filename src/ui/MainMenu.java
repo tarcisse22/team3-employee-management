@@ -54,7 +54,7 @@ public class MainMenu {
             case 1 -> System.out.println("Search / update / delete: coming soon");
             case 2 -> System.out.println("Add employee: coming soon");
             case 3 -> System.out.println("Salary raise: coming soon");
-            case 4 -> System.out.println("Reports: coming soon");
+            case 4 -> new ReportMenu(user).show();
             default -> System.out.println("Not an option.");
         }
     }
@@ -62,8 +62,8 @@ public class MainMenu {
     private void handleEmployee(int choice) {
         switch (choice) {
             case 1 -> showMyInfo();
-            case 2 -> System.out.println("Pay history: coming soon");
-            case 3 -> System.out.println("New hires report: coming soon");
+            case 2 -> new ReportMenu(user).showPayHistory();
+            case 3 -> new ReportMenu(user).showNewHires();
             default -> System.out.println("Not an option.");
         }
     }
