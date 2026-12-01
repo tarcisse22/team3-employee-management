@@ -211,6 +211,21 @@ INSERT INTO `employees` VALUES (1,'Snoopy','Beagle','Snoopy@example.com','2022-0
 /*!40000 ALTER TABLE `employees` ENABLE KEYS */;
 UNLOCK TABLES;
 
+
+DELIMITER $$
+CREATE TRIGGER employees_before_delete
+BEFORE DELETE ON employees
+FOR EACH ROW
+BEGIN
+  INSERT INTO deleted_payroll (payID, pay_date, earnings, fed_tax, fed_med, fed_SS,
+                             state_tax, retire_401k, health_care, empID, deleted_at)
+  SELECT payID, pay_date, earnings, fed_tax, fed_med, fed_SS,
+         state_tax, retire_401k, health_care, empID, NOW()
+  FROM payroll
+  WHERE empID = OLD.empID;
+END$$
+DELIMITER ;
+
 --
 -- Table structure for table `job_titles`
 --
@@ -255,7 +270,7 @@ CREATE TABLE `payroll` (
   `empID` int DEFAULT NULL,
   PRIMARY KEY (`payID`),
   KEY `fk_payroll_employee` (`empID`),
-  CONSTRAINT `fk_payroll_employee` FOREIGN KEY (`empID`) REFERENCES `employees` (`empID`)
+  CONSTRAINT `fk_payroll_employee` FOREIGN KEY (`empID`) REFERENCES `employees` (`empID`) ON DELETE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
@@ -268,6 +283,30 @@ LOCK TABLES `payroll` WRITE;
 INSERT INTO `payroll` VALUES (1,'2024-11-30',865.38,276.92,12.55,53.65,103.85,3.46,26.83,1),(2,'2024-12-31',865.38,276.92,12.55,53.65,103.85,3.46,26.83,1),(3,'2025-01-31',865.38,276.92,12.55,53.65,103.85,3.46,26.83,1),(4,'2025-02-28',865.38,276.92,12.55,53.65,103.85,3.46,26.83,1),(5,'2025-01-31',923.08,295.38,13.38,57.23,110.77,3.69,28.62,2),(6,'2025-02-28',923.08,295.38,13.38,57.23,110.77,3.69,28.62,2),(7,'2025-01-31',1057.69,338.46,15.34,65.58,126.92,4.23,32.79,3),(8,'2025-02-28',1057.69,338.46,15.34,65.58,126.92,4.23,32.79,3),(9,'2025-01-31',1884.62,603.08,27.33,116.85,226.15,7.54,58.42,4),(10,'2025-02-28',1884.62,603.08,27.33,116.85,226.15,7.54,58.42,4),(11,'2025-01-31',826.92,264.62,11.99,51.27,99.23,3.31,25.63,5),(12,'2025-02-28',826.92,264.62,11.99,51.27,99.23,3.31,25.63,5),(13,'2025-01-31',634.62,203.08,9.20,39.35,76.15,2.54,19.67,6),(14,'2025-02-28',634.62,203.08,9.20,39.35,76.15,2.54,19.67,6);
 /*!40000 ALTER TABLE `payroll` ENABLE KEYS */;
 UNLOCK TABLES;
+
+--
+-- Table structure for table `deleted_payroll`
+--
+
+DROP TABLE IF EXISTS `deleted_payroll`;
+CREATE TABLE `deleted_payroll` LIKE `payroll`;
+ALTER TABLE `deleted_payroll` ADD COLUMN `deleted_at` DATETIME DEFAULT NULL;
+
+-- Preserve deleted payroll rows without a foreign key to employees.
+DROP TRIGGER IF EXISTS `payroll_before_delete`;
+DELIMITER $$
+CREATE TRIGGER payroll_before_delete
+BEFORE DELETE ON payroll
+FOR EACH ROW
+BEGIN
+  INSERT INTO deleted_payroll (payID, pay_date, earnings, fed_tax, fed_med, fed_SS,
+                             state_tax, retire_401k, health_care, empID, deleted_at)
+  VALUES (OLD.payID, OLD.pay_date, OLD.earnings, OLD.fed_tax, OLD.fed_med, OLD.fed_SS,
+          OLD.state_tax, OLD.retire_401k, OLD.health_care, OLD.empID, NOW());
+END$$
+DELIMITER ;
+
+
 
 --
 -- Table structure for table `states`
