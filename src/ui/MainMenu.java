@@ -10,6 +10,7 @@ import org.jline.terminal.Terminal;
 import org.jline.terminal.TerminalBuilder;
 
 import dao.EmployeeDAO;
+import dao.EmployeeDAOImpl;
 import model.Employee;
 import model.User;
 
@@ -59,8 +60,8 @@ public class MainMenu {
     private void handleAdmin(int choice) {
         switch (choice) {
             case 1 -> searchEmployees();
-            case 2 -> System.out.println("Add employee: coming soon");
-            case 3 -> System.out.println("Salary raise: coming soon");
+            case 2 -> new AddEmployeeScreen((EmployeeDAOImpl) employeeDAO).show();
+            case 3 -> new SalaryRaiseScreen((EmployeeDAOImpl) employeeDAO).show();
             case 4 -> new ReportMenu(user).show();
             default -> System.out.println("Not an option.");
         }
