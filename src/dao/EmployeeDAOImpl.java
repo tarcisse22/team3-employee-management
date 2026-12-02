@@ -224,7 +224,7 @@ public class EmployeeDAOImpl implements EmployeeDAO {
     private static final String[] CHILD_TABLES = {
             "employee_job_titles",
             "employee_division",
-            "demographics" // add address, payroll, etc. if your schema has them
+            "demographics", "addresses"
     };
 
     @Override
